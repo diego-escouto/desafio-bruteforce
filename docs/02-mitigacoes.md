@@ -1,7 +1,7 @@
 # Medidas de Mitigação contra Ataques de Força Bruta
 
 Este documento reúne as contramedidas recomendadas para cada cenário testado,
-além de boas práticas gerais. É a parte **defensiva** do projeto — tão importante
+além de boas práticas gerais. É a parte **defensiva** do projeto, tão importante
 quanto entender o ataque.
 
 ## Boas práticas gerais
@@ -15,7 +15,7 @@ quanto entender o ataque.
 | **Monitoramento e alertas (SIEM/IDS)** | Detecta rajadas de logins falhos em tempo real |
 | **Fail2ban** | Bane automaticamente IPs com muitas falhas de autenticação |
 
-## Cenário 1 — FTP
+## Cenário 1: FTP
 
 - Substituir FTP em texto claro por **SFTP/FTPS** (credenciais criptografadas).
 - Desabilitar login **anônimo** (`anonymous_enable=NO` no vsftpd).
@@ -33,7 +33,7 @@ maxretry = 5
 bantime  = 3600
 ```
 
-## Cenário 2 — Formulário Web (DVWA)
+## Cenário 2: Formulário Web (DVWA)
 
 - **Rate limiting** por IP/sessão e atraso progressivo após falhas.
 - **CAPTCHA** após N tentativas malsucedidas.
@@ -42,7 +42,7 @@ bantime  = 3600
 - Mensagens de erro **genéricas** ("usuário ou senha inválidos") para não revelar se o usuário existe.
 - Comparar com os níveis **medium/high/impossible** do próprio DVWA para ver o efeito das defesas.
 
-## Cenário 3 — SMB / Password Spraying
+## Cenário 3: SMB / Password Spraying
 
 - **Política de bloqueio de conta** (account lockout) bem calibrada.
 - **MFA** no acesso a recursos de rede.

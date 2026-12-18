@@ -1,4 +1,4 @@
-# 🔐 Ataques de Força Bruta com Medusa — Laboratório de Cibersegurança
+# 🔐 Ataques de Força Bruta com Medusa: Laboratório de Cibersegurança
 
 > Projeto prático do desafio de conclusão de curso de **Cibersegurança** (DIO).
 > Implementação, documentação e compartilhamento de um laboratório de **força bruta**
@@ -15,7 +15,7 @@ executado em um **laboratório isolado**, com máquinas virtuais em **rede host-
 (sem acesso à internet)** e de propriedade do autor.
 
 > **Nunca** utilize estas técnicas contra sistemas sem **autorização explícita e por escrito**.
-> Acesso não autorizado a sistemas é crime (no Brasil, Lei nº 12.737/2012 — "Lei Carolina Dieckmann",
+> Acesso não autorizado a sistemas é crime (no Brasil, Lei nº 12.737/2012, a "Lei Carolina Dieckmann",
 > e Art. 154-A do Código Penal). O objetivo aqui é formar profissionais capazes de **defender** sistemas.
 
 ---
@@ -56,9 +56,9 @@ desafio-medusa-bruteforce/
 │   ├── senhas.txt                # Lista de senhas para força bruta
 │   └── senhas-spraying.txt       # Poucas senhas para password spraying
 ├── scripts/
-│   ├── 01-ftp-bruteforce.sh      # Cenário 1 — FTP
-│   ├── 02-dvwa-web-bruteforce.sh # Cenário 2 — Formulário web (DVWA)
-│   └── 03-smb-password-spraying.sh # Cenário 3 — SMB + enumeração
+│   ├── 01-ftp-bruteforce.sh      # Cenário 1: FTP
+│   ├── 02-dvwa-web-bruteforce.sh # Cenário 2: Formulário web (DVWA)
+│   └── 03-smb-password-spraying.sh # Cenário 3: SMB + enumeração
 ├── docs/
 │   ├── 01-configuracao-ambiente.md
 │   ├── 02-mitigacoes.md
@@ -90,7 +90,7 @@ nmap -sV 192.168.56.102       # lista serviços e versões
 
 ---
 
-## 🧪 Cenário 1 — Força Bruta em FTP
+## 🧪 Cenário 1: Força Bruta em FTP
 
 O serviço **vsftpd** (porta 21) do Metasploitable 2 aceita autenticação em texto claro,
 o que o torna um alvo ideal para demonstração.
@@ -116,7 +116,7 @@ Script pronto: [scripts/01-ftp-bruteforce.sh](scripts/01-ftp-bruteforce.sh)
 
 ---
 
-## 🌐 Cenário 2 — Força Bruta em Formulário Web (DVWA)
+## 🌐 Cenário 2: Força Bruta em Formulário Web (DVWA)
 
 Ataque automatizado ao formulário de login do DVWA
 (`/dvwa/vulnerabilities/brute/`) com o nível de segurança em **low**.
@@ -143,18 +143,18 @@ Script pronto: [scripts/02-dvwa-web-bruteforce.sh](scripts/02-dvwa-web-bruteforc
 
 ---
 
-## 🪟 Cenário 3 — Password Spraying em SMB + Enumeração
+## 🪟 Cenário 3: Password Spraying em SMB + Enumeração
 
-**Password spraying** testa **poucas senhas** contra **muitos usuários** — ao
-contrário da força bruta tradicional — para **evitar o bloqueio de contas**.
+**Password spraying** testa **poucas senhas** contra **muitos usuários** (ao
+contrário da força bruta tradicional) para **evitar o bloqueio de contas**.
 
-**Etapa 1 — Enumerar usuários:**
+**Etapa 1: Enumerar usuários**
 
 ```bash
 enum4linux -U 192.168.56.102
 ```
 
-**Etapa 2 — Spraying com Medusa (módulo `smbnt`):**
+**Etapa 2: Spraying com Medusa (módulo `smbnt`)**
 
 ```bash
 medusa -h 192.168.56.102 \
@@ -185,7 +185,7 @@ Resumo (completo em [docs/02-mitigacoes.md](docs/02-mitigacoes.md)):
 
 ## 📚 Reflexões e Aprendizados
 
-- Força bruta é eficaz **apenas** quando há senhas fracas e ausência de limites —
+- Força bruta é eficaz **apenas** quando há senhas fracas e ausência de limites;
   a defesa está no **processo**, não só na ferramenta.
 - O **password spraying** mostra por que o bloqueio de conta, sozinho, não basta:
   um atacante pode distribuir as tentativas para passar despercebido.
@@ -198,10 +198,10 @@ Resumo (completo em [docs/02-mitigacoes.md](docs/02-mitigacoes.md)):
 ## 🔗 Referências
 
 - [Documentação do Medusa (JoMo-Kun / foofus)](http://foofus.net/goons/jmk/medusa/medusa.html)
-- [Kali Linux Tools — Medusa](https://www.kali.org/tools/medusa/)
-- [DVWA — Damn Vulnerable Web Application](https://github.com/digininja/DVWA)
+- [Kali Linux Tools: Medusa](https://www.kali.org/tools/medusa/)
+- [DVWA: Damn Vulnerable Web Application](https://github.com/digininja/DVWA)
 - [Metasploitable 2](https://docs.rapid7.com/metasploit/metasploitable-2/)
-- [OWASP — Blocking Brute Force Attacks](https://owasp.org/www-community/controls/Blocking_Brute_Force_Attacks)
+- [OWASP: Blocking Brute Force Attacks](https://owasp.org/www-community/controls/Blocking_Brute_Force_Attacks)
 
 ---
 
@@ -209,4 +209,4 @@ Resumo (completo em [docs/02-mitigacoes.md](docs/02-mitigacoes.md)):
 
 Projeto desenvolvido como desafio prático do curso de Cibersegurança da **DIO**.
 
-*Feito para aprender a atacar — para aprender a defender.* 🛡️
+*Feito para aprender a atacar, para aprender a defender.* 🛡️

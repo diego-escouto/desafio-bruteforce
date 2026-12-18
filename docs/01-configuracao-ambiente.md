@@ -8,8 +8,8 @@ Este documento descreve como montar o laboratório isolado usado neste projeto.
 ## 1. Software necessário
 
 - [VirtualBox](https://www.virtualbox.org/) (ou VMware)
-- [Kali Linux](https://www.kali.org/get-kali/) — máquina atacante
-- [Metasploitable 2](https://sourceforge.net/projects/metasploitable/) — máquina alvo vulnerável
+- [Kali Linux](https://www.kali.org/get-kali/): máquina atacante
+- [Metasploitable 2](https://sourceforge.net/projects/metasploitable/): máquina alvo vulnerável
 
 ## 2. Topologia da rede
 

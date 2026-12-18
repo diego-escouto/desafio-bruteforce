@@ -1,6 +1,6 @@
 # Comandos Úteis (Referência Rápida)
 
-## Medusa — básico
+## Medusa: básico
 
 ```bash
 # Ver módulos disponíveis
