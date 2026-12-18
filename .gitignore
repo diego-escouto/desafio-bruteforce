@@ -1,0 +1,18 @@
+# Resultados/logs gerados durante os testes (descomente se NÃO quiser versioná-los)
+# docs/resultado-*.txt
+# docs/enum-smb.txt
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*~
+
+# Arquivos temporários
+*.tmp
+*.log
